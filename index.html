@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Tara Laag?</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* =========================
+           BACKGROUND
+        ========================= */
+
+        body {
+
+            height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    #1b3f8b 0%,
+                    #07132f 45%,
+                    #02040a 100%
+                );
+        }
+
+        /* Spider-Man web pattern */
+
+        body::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 100%;
+            height: 100%;
+
+            background-image:
+
+                linear-gradient(
+                    45deg,
+                    transparent 48%,
+                    rgba(255,255,255,0.08) 49%,
+                    transparent 50%
+                ),
+
+                linear-gradient(
+                    -45deg,
+                    transparent 48%,
+                    rgba(255,255,255,0.08) 49%,
+                    transparent 50%
+                );
+
+            background-size: 100px 100px;
+
+            pointer-events: none;
+        }
+
+        /* =========================
+           MAIN CARD
+        ========================= */
+
+        .container {
+
+            position: relative;
+
+            z-index: 2;
+
+            background: rgba(5, 10, 25, 0.95);
+
+            width: 90%;
+
+            max-width: 500px;
+
+            padding: 50px 30px;
+
+            border-radius: 20px;
+
+            text-align: center;
+
+            border: 3px solid #e50914;
+
+            box-shadow:
+
+                0 0 20px rgba(229, 9, 20, 0.6),
+
+                0 0 50px rgba(20, 70, 180, 0.4);
+
+            transition: 0.4s ease;
+        }
+
+        /* =========================
+           TITLE
+        ========================= */
+
+        h1 {
+
+            color: #e50914;
+
+            margin-bottom: 15px;
+
+            font-size: 45px;
+
+            text-shadow:
+
+                2px 2px 0px #ffffff,
+
+                4px 4px 0px #1b3f8b;
+        }
+
+        /* =========================
+           MESSAGE
+        ========================= */
+
+        p {
+
+            color: #ffffff;
+
+            font-size: 18px;
+
+            margin-bottom: 35px;
+        }
+
+        /* =========================
+           BUTTON AREA
+        ========================= */
+
+        .buttons {
+
+            position: relative;
+
+            height: 100px;
+
+            width: 100%;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+        }
+
+        /* =========================
+           ALL BUTTONS
+        ========================= */
+
+        button {
+
+            border: none;
+
+            padding: 15px 35px;
+
+            border-radius: 8px;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s ease;
+        }
+
+        /* =========================
+           YES BUTTON
+        ========================= */
+
+        #yesBtn {
+
+            background: #e50914;
+
+            color: white;
+
+            border: 2px solid white;
+
+            box-shadow:
+
+                0 0 15px rgba(229, 9, 20, 0.7);
+
+            position: relative;
+
+            z-index: 5;
+        }
+
+        #yesBtn:hover {
+
+            background: #ff1a25;
+
+            transform: scale(1.1);
+
+            box-shadow:
+
+                0 0 20px #e50914,
+
+                0 0 40px #e50914;
+        }
+
+        /* =========================
+           NO BUTTON
+        ========================= */
+
+        #noBtn {
+
+            position: fixed;
+
+            background: #174ea6;
+
+            color: white;
+
+            border: 2px solid white;
+
+            box-shadow:
+
+                0 0 15px rgba(23, 78, 166, 0.8),
+
+                0 0 30px rgba(23, 78, 166, 0.4);
+
+            z-index: 999;
+
+            transition:
+
+                left 0.18s ease,
+
+                top 0.18s ease,
+
+                transform 0.18s ease;
+        }
+
+        #noBtn:hover {
+
+            background: #2165d1;
+        }
+
+        /* =========================
+           CHOICE SECTION
+        ========================= */
+
+        #choices {
+
+            display: none;
+
+            animation: fadeIn 0.7s ease;
+        }
+
+        #choices h2 {
+
+            color: white;
+
+            font-size: 28px;
+
+            margin-bottom: 10px;
+
+            text-shadow:
+
+                0 0 10px #e50914;
+        }
+
+        #choices p {
+
+            color: #cccccc;
+
+            font-size: 16px;
+
+            margin-bottom: 25px;
+        }
+
+        /* =========================
+           CHOICE BUTTONS
+        ========================= */
+
+        .choiceBtn {
+
+            display: block;
+
+            width: 100%;
+
+            margin: 12px 0;
+
+            padding: 16px;
+
+            color: white;
+
+            background: #174ea6;
+
+            border: 2px solid white;
+
+            border-radius: 10px;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            box-shadow:
+
+                0 0 10px rgba(23, 78, 166, 0.5);
+        }
+
+        .choiceBtn:hover {
+
+            background: #e50914;
+
+            transform: scale(1.04);
+
+            box-shadow:
+
+                0 0 15px #e50914,
+
+                0 0 30px #e50914;
+        }
+
+        /* =========================
+           SUCCESS MESSAGE
+        ========================= */
+
+        #message {
+
+            display: none;
+
+            margin-top: 10px;
+
+            color: #ffffff;
+
+            font-size: 25px;
+
+            font-weight: bold;
+
+            animation: fadeIn 1s ease;
+
+            text-shadow:
+
+                0 0 10px #e50914,
+
+                0 0 20px #e50914;
+        }
+
+        #selectedPlace {
+
+            color: #e50914;
+
+            font-size: 30px;
+
+            margin-top: 15px;
+
+            text-shadow:
+
+                0 0 10px #e50914,
+
+                0 0 20px #174ea6;
+        }
+
+        /* =========================
+           WEB DECORATIONS
+        ========================= */
+
+        .web {
+
+            position: absolute;
+
+            color: rgba(255,255,255,0.15);
+
+            font-size: 150px;
+
+            pointer-events: none;
+
+            z-index: 1;
+        }
+
+        .web1 {
+
+            top: -40px;
+
+            left: -40px;
+        }
+
+        .web2 {
+
+            bottom: -40px;
+
+            right: -40px;
+
+            transform: rotate(180deg);
+        }
+
+        /* =========================
+           NO BUTTON ESCAPE
+        ========================= */
+
+        @keyframes escape {
+
+            0% {
+
+                transform: scale(1);
+            }
+
+            50% {
+
+                transform:
+                    scale(1.25)
+                    rotate(8deg);
+            }
+
+            100% {
+
+                transform: scale(1);
+            }
+        }
+
+        .escaping {
+
+            animation:
+                escape 0.25s ease;
+        }
+
+        /* =========================
+           FADE ANIMATION
+        ========================= */
+
+        @keyframes fadeIn {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(20px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =========================
+         SPIDER-MAN WEBS
+    ========================= -->
+
+    <div class="web web1">✳</div>
+
+    <div class="web web2">✳</div>
+
+
+    <!-- =========================
+         MAIN CARD
+    ========================= -->
+
+    <div class="container">
+
+        <!-- FIRST QUESTION -->
+
+        <div id="question">
+
+            <h1>
+                Tara laag?
+            </h1>
+
+            <p>
+                Laag para di mabuang - TJ
+            </p>
+
+            <div class="buttons">
+
+                <button id="yesBtn">
+                    OKAYYY
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             CHOICES
+        ========================= -->
+
+        <div id="choices">
+
+            <h2>
+                Saan tayo? 👀
+            </h2>
+
+            <p>
+                PAG PILI SA TUYO, 3 RA KA CHOICES KAY DILI MAN 4 😭
+            </p>
+
+            <button
+                class="choiceBtn"
+                data-place="MANDANI BAY">
+
+                🌊 MANDANI BAY
+
+            </button>
+
+            <button
+                class="choiceBtn"
+                data-place="HIKING">
+
+                🥾 HIKING
+
+            </button>
+
+            <button
+                class="choiceBtn"
+                data-place="SPIDEY ON CINEMA">
+
+                🕷️ SPIDEY ON CINEMA
+
+            </button>
+
+        </div>
+
+
+        <!-- =========================
+             FINAL SUCCESS
+        ========================= -->
+
+        <div id="message">
+
+            MAG SCHED NATA!! 🕷️
+
+            <br>
+            <br>
+
+            NICE DAWG!!!
+
+            <div id="selectedPlace"></div>
+
+            <br>
+
+            <span style="font-size: 18px;">
+                See you there! 🕸️
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         NO BUTTON
+        ========================= -->
+
+    <button id="noBtn">
+        DILI KOOO
+    </button>
+
+
+    <script>
+
+        /* =========================
+           GET ELEMENTS
+        ========================= */
+
+        const yesBtn =
+            document.getElementById("yesBtn");
+
+        const noBtn =
+            document.getElementById("noBtn");
+
+        const question =
+            document.getElementById("question");
+
+        const choices =
+            document.getElementById("choices");
+
+        const message =
+            document.getElementById("message");
+
+        const selectedPlace =
+            document.getElementById("selectedPlace");
+
+        const container =
+            document.querySelector(".container");
+
+
+        /* =========================
+           INITIAL NO POSITION
+        ========================= */
+
+        function setInitialPosition() {
+
+            const yesRect =
+                yesBtn.getBoundingClientRect();
+
+            const noHeight =
+                noBtn.offsetHeight;
+
+            noBtn.style.left =
+                (yesRect.right + 25) + "px";
+
+            noBtn.style.top =
+                (
+                    yesRect.top +
+                    (yesRect.height / 2) -
+                    (noHeight / 2)
+                ) + "px";
+        }
+
+        setInitialPosition();
+
+
+        /* =========================
+           CHECK OVERLAP
+        ========================= */
+
+        function overlap(rect1, rect2) {
+
+            return !(
+                rect1.right < rect2.left ||
+                rect1.left > rect2.right ||
+                rect1.bottom < rect2.top ||
+                rect1.top > rect2.bottom
+            );
+        }
+
+
+        /* =========================
+           MOVE NO BUTTON
+        ========================= */
+
+        function moveNoButton() {
+
+            const noWidth =
+                noBtn.offsetWidth;
+
+            const noHeight =
+                noBtn.offsetHeight;
+
+            const yesRect =
+                yesBtn.getBoundingClientRect();
+
+            const cardRect =
+                container.getBoundingClientRect();
+
+            let x;
+
+            let y;
+
+            let safe = false;
+
+            let attempts = 0;
+
+
+            while (
+                !safe &&
+                attempts < 1000
+            ) {
+
+                attempts++;
+
+                const margin = 25;
+
+                x =
+                    margin +
+                    Math.random() *
+                    (
+                        window.innerWidth -
+                        noWidth -
+                        margin * 2
+                    );
+
+                y =
+                    margin +
+                    Math.random() *
+                    (
+                        window.innerHeight -
+                        noHeight -
+                        margin * 2
+                    );
+
+                const newRect = {
+
+                    left: x,
+
+                    right:
+                        x + noWidth,
+
+                    top: y,
+
+                    bottom:
+                        y + noHeight
+                };
+
+                const hitsYes =
+                    overlap(
+                        newRect,
+                        yesRect
+                    );
+
+                const hitsCard =
+                    overlap(
+                        newRect,
+                        cardRect
+                    );
+
+                const noCenterX =
+                    x +
+                    noWidth / 2;
+
+                const noCenterY =
+                    y +
+                    noHeight / 2;
+
+                const yesCenterX =
+                    yesRect.left +
+                    yesRect.width / 2;
+
+                const yesCenterY =
+                    yesRect.top +
+                    yesRect.height / 2;
+
+                const distance =
+                    Math.sqrt(
+
+                        Math.pow(
+                            noCenterX -
+                            yesCenterX,
+                            2
+                        )
+
+                        +
+
+                        Math.pow(
+                            noCenterY -
+                            yesCenterY,
+                            2
+                        )
+                    );
+
+                /*
+                    At least 250px away
+                    from OKAYYY.
+                */
+
+                if (
+
+                    !hitsYes &&
+
+                    !hitsCard &&
+
+                    distance >= 250
+
+                ) {
+
+                    safe = true;
+                }
+
+            }
+
+            noBtn.style.left =
+                x + "px";
+
+            noBtn.style.top =
+                y + "px";
+
+            noBtn.classList.remove(
+                "escaping"
+            );
+
+            void noBtn.offsetWidth;
+
+            noBtn.classList.add(
+                "escaping"
+            );
+
+        }
+
+
+        /* =========================
+           NO BUTTON CLICK
+        ========================= */
+
+        noBtn.addEventListener(
+            "click",
+            function(event) {
+
+                event.preventDefault();
+
+                moveNoButton();
+
+            }
+        );
+
+
+        /* =========================
+           NO BUTTON MOBILE
+        ========================= */
+
+        noBtn.addEventListener(
+            "touchstart",
+            function(event) {
+
+                event.preventDefault();
+
+                moveNoButton();
+
+            }
+        );
+
+
+        /* =========================
+           OKAY BUTTON
+        ========================= */
+
+        yesBtn.addEventListener(
+            "click",
+            function() {
+
+                /*
+                    Hide the first question.
+                */
+
+                question.style.display =
+                    "none";
+
+                /*
+                    Show the three
+                    date choices.
+                */
+
+                choices.style.display =
+                    "block";
+
+                /*
+                    Hide runaway button.
+                */
+
+                noBtn.style.display =
+                    "none";
+
+            }
+        );
+
+
+        /* =========================
+           DATE CHOICES
+        ========================= */
+
+        const choiceButtons =
+            document.querySelectorAll(
+                ".choiceBtn"
+            );
+
+        choiceButtons.forEach(
+            function(button) {
+
+                button.addEventListener(
+                    "click",
+                    function() {
+
+                        /*
+                            Get selected
+                            destination.
+                        */
+
+                        const place =
+                            this.getAttribute(
+                                "data-place"
+                            );
+
+                        /*
+                            Put destination
+                            into final message.
+                        */
+
+                        selectedPlace.textContent =
+                            place;
+
+                        /*
+                            Hide choices.
+                        */
+
+                        choices.style.display =
+                            "none";
+
+                        /*
+                            Show final message.
+                        */
+
+                        message.style.display =
+                            "block";
+
+                    }
+                );
+
+            }
+        );
+
+
+        /* =========================
+           WINDOW RESIZE
+        ========================= */
+
+        window.addEventListener(
+            "resize",
+            function() {
+
+                if (
+                    noBtn.style.display ===
+                    "none"
+                ) {
+
+                    return;
+                }
+
+                const rect =
+                    noBtn.getBoundingClientRect();
+
+                let x =
+                    rect.left;
+
+                let y =
+                    rect.top;
+
+                if (
+                    x + rect.width >
+                    window.innerWidth
+                ) {
+
+                    x =
+                        window.innerWidth -
+                        rect.width -
+                        20;
+                }
+
+                if (
+                    y + rect.height >
+                    window.innerHeight
+                ) {
+
+                    y =
+                        window.innerHeight -
+                        rect.height -
+                        20;
+                }
+
+                if (x < 10) {
+
+                    x = 10;
+                }
+
+                if (y < 10) {
+
+                    y = 10;
+                }
+
+                noBtn.style.left =
+                    x + "px";
+
+                noBtn.style.top =
+                    y + "px";
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
+
